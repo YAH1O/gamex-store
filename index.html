@@ -1,0 +1,162 @@
+
+<!DOCTYPE html>
+<html lang="uz">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>GAMEX — Gaming Store</title>
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+body{background:#101114;color:#fff;font-family:Arial,sans-serif}
+header{background:#18191e;padding:20px 7%;display:flex;justify-content:space-between;align-items:center;border-bottom:1px solid #292a30}
+.logo{font-size:28px;font-weight:900;color:#4595ff}
+nav a{color:#ddd;text-decoration:none;margin-left:22px;font-size:14px}
+nav a:hover{color:#4595ff}
+.hero{margin:35px auto;width:86%;padding:65px 35px;background:linear-gradient(110deg,#202735,#12151b);border-radius:15px}
+.hero h1{font-size:44px;margin-bottom:15px}
+.hero p{color:#aaa;margin-bottom:25px}
+.btn{background:#287cf0;color:white;padding:13px 22px;border:0;border-radius:7px;cursor:pointer}
+main{width:86%;margin:35px auto}
+h2{margin-bottom:22px}
+.categories{display:flex;gap:12px;flex-wrap:wrap;margin-bottom:30px}
+.categories button{background:#202127;color:white;border:1px solid #333;padding:11px 17px;border-radius:7px;cursor:pointer}
+.categories button:hover{background:#287cf0}
+.products{display:grid;grid-template-columns:repeat(auto-fit,minmax(210px,1fr));gap:20px}
+.card{background:#1a1b20;border:1px solid #292a30;border-radius:12px;padding:15px}
+.card img{width:100%;height:160px;object-fit:contain;background:#24252b;border-radius:8px}
+.card h3{margin:13px 0 9px}
+.price{color:#5b9eff;font-weight:bold;margin-bottom:12px}
+.card button{width:100%;margin-top:7px}
+.admin{margin-top:55px;background:#1a1b20;padding:25px;border-radius:12px}
+input,select{background:#25262c;color:white;padding:12px;border:1px solid #444;border-radius:7px;width:100%;margin:8px 0}
+.admin button{margin-top:10px}
+footer{text-align:center;padding:35px;color:#777}
+.cart{color:#fff}
+@media(max-width:650px){header{flex-direction:column;gap:15px}nav a{margin:5px;font-size:12px}.hero h1{font-size:32px}.hero{padding:40px 22px}}
+</style>
+</head>
+<body>
+
+<header>
+<div class="logo">GAMEX</div>
+<nav>
+<a href="#">Bosh sahifa</a>
+<a href="#products">Mahsulotlar</a>
+<a href="#admin">Admin</a>
+<a href="#cart">🛒 <span id="count">0</span></a>
+</nav>
+</header>
+
+<section class="hero">
+<h1>LEVEL UP YOUR GAME.</h1>
+<p>Gaming jihozlari va PlayStation mahsulotlari — barchasi bir joyda.</p>
+<a href="#products"><button class="btn">Xarid qilish →</button></a>
+</section>
+
+<main>
+<h2>Kategoriyalar</h2>
+<div class="categories">
+<button onclick="filter('Barchasi')">Barchasi</button>
+<button onclick="filter('Klaviatura')">Klaviatura</button>
+<button onclick="filter('Sichqoncha')">Sichqoncha</button>
+<button onclick="filter('Quloqchin')">Quloqchin</button>
+<button onclick="filter('Monitor')">Monitor</button>
+<button onclick="filter('PlayStation')">PlayStation</button>
+<button onclick="filter('PS o‘yinlari')">PS o‘yinlari</button>
+</div>
+
+<h2 id="products">Mashhur mahsulotlar</h2>
+<div class="products" id="list"></div>
+
+<section id="cart" class="admin">
+<h2>🛒 Savatcha</h2>
+<div id="cartItems">Savatcha hozircha bo‘sh.</div>
+<h3 id="total">Jami: 0 so‘m</h3>
+</section>
+
+<section class="admin" id="admin">
+<h2>Admin — Mahsulot qo‘shish</h2>
+<input id="name" placeholder="Mahsulot nomi">
+<input id="price" type="number" placeholder="Narxi (so‘m)">
+<select id="category">
+<option>Klaviatura</option>
+<option>Sichqoncha</option>
+<option>Quloqchin</option>
+<option>Monitor</option>
+<option>PlayStation</option>
+<option>PS o‘yinlari</option>
+</select>
+<input id="photo" type="file" accept="image/*">
+<button class="btn" onclick="addProduct()">Mahsulot qo‘shish</button>
+<p id="message"></p>
+</section>
+</main>
+
+<footer>© 2026 GAMEX. Barcha huquqlar himoyalangan.</footer>
+
+<script>
+let products=[
+{name:"Gaming Keyboard RGB",price:450000,category:"Klaviatura",image:"https://images.unsplash.com/photo-1587829741301-dc798b83add3?w=500"},
+{name:"Gaming Mouse",price:220000,category:"Sichqoncha",image:"https://images.unsplash.com/photo-1527814050087-3793815479db?w=500"},
+{name:"Gaming Headset",price:350000,category:"Quloqchin",image:"https://images.unsplash.com/photo-1599669454699-248893623440?w=500"},
+{name:"Gaming Monitor",price:2200000,category:"Monitor",image:"https://images.unsplash.com/photo-1527443224154-c4a3942d3acf?w=500"},
+{name:"PlayStation 5",price:6500000,category:"PlayStation",image:"https://images.unsplash.com/photo-1606813907291-d86efa9b94db?w=500"},
+{name:"PS Game",price:550000,category:"PS o‘yinlari",image:"https://images.unsplash.com/photo-1607853202273-797f1c22a38e?w=500"}
+];
+let cart=[];
+let current="Barchasi";
+
+function render(){
+let list=document.getElementById("list");
+list.innerHTML="";
+products.forEach((p,i)=>{
+if(current!=="Barchasi"&&p.category!==current)return;
+list.innerHTML+=`
+<div class="card">
+<img src="${p.image}" alt="${p.name}">
+<h3>${p.name}</h3>
+<div class="price">${p.price.toLocaleString("uz-UZ")} so‘m</div>
+<button class="btn" onclick="addCart(${i})">Savatchaga qo‘shish</button>
+</div>`;
+});
+}
+function filter(c){current=c;render()}
+function addCart(i){
+cart.push(products[i]);
+document.getElementById("count").textContent=cart.length;
+showCart();
+}
+function showCart(){
+let el=document.getElementById("cartItems");
+el.innerHTML="";
+let sum=0;
+cart.forEach((p,i)=>{
+sum+=p.price;
+el.innerHTML+=`<p>${p.name} — ${p.price.toLocaleString("uz-UZ")} so‘m <button onclick="removeCart(${i})">✕</button></p>`;
+});
+if(cart.length===0)el.textContent="Savatcha hozircha bo‘sh.";
+document.getElementById("total").textContent="Jami: "+sum.toLocaleString("uz-UZ")+" so‘m";
+}
+function removeCart(i){
+cart.splice(i,1);
+document.getElementById("count").textContent=cart.length;
+showCart();
+}
+function addProduct(){
+let name=document.getElementById("name").value;
+let price=Number(document.getElementById("price").value);
+let category=document.getElementById("category").value;
+let file=document.getElementById("photo").files[0];
+if(!name||!price||!file){alert("Barcha maydonlarni to‘ldiring!");return}
+let reader=new FileReader();
+reader.onload=function(e){
+products.push({name,price,category,image:e.target.result});
+render();
+document.getElementById("message").textContent="Mahsulot qo‘shildi!";
+};
+reader.readAsDataURL(file);
+}
+render();
+</script>
+</body>
+</html>
