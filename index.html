@@ -7,156 +7,315 @@
 <title>GAMEX — Gaming Store</title>
 <style>
 *{box-sizing:border-box;margin:0;padding:0}
-body{background:#101114;color:#fff;font-family:Arial,sans-serif}
-header{background:#18191e;padding:20px 7%;display:flex;justify-content:space-between;align-items:center;border-bottom:1px solid #292a30}
-.logo{font-size:28px;font-weight:900;color:#4595ff}
-nav a{color:#ddd;text-decoration:none;margin-left:22px;font-size:14px}
+body{background:#101114;color:#f5f5f5;font-family:Arial,sans-serif}
+header{height:75px;background:#18191e;border-bottom:1px solid #292a30;display:flex;align-items:center;justify-content:space-between;padding:0 7%;position:sticky;top:0;z-index:5}
+.logo{font-size:28px;font-weight:900;color:#4595ff;letter-spacing:2px}
+nav{display:flex;gap:22px}
+nav a{color:#ddd;text-decoration:none;font-size:14px}
 nav a:hover{color:#4595ff}
-.hero{margin:35px auto;width:86%;padding:65px 35px;background:linear-gradient(110deg,#202735,#12151b);border-radius:15px}
-.hero h1{font-size:44px;margin-bottom:15px}
-.hero p{color:#aaa;margin-bottom:25px}
-.btn{background:#287cf0;color:white;padding:13px 22px;border:0;border-radius:7px;cursor:pointer}
-main{width:86%;margin:35px auto}
-h2{margin-bottom:22px}
-.categories{display:flex;gap:12px;flex-wrap:wrap;margin-bottom:30px}
-.categories button{background:#202127;color:white;border:1px solid #333;padding:11px 17px;border-radius:7px;cursor:pointer}
-.categories button:hover{background:#287cf0}
-.products{display:grid;grid-template-columns:repeat(auto-fit,minmax(210px,1fr));gap:20px}
-.card{background:#1a1b20;border:1px solid #292a30;border-radius:12px;padding:15px}
-.card img{width:100%;height:160px;object-fit:contain;background:#24252b;border-radius:8px}
-.card h3{margin:13px 0 9px}
-.price{color:#5b9eff;font-weight:bold;margin-bottom:12px}
-.card button{width:100%;margin-top:7px}
-.admin{margin-top:55px;background:#1a1b20;padding:25px;border-radius:12px}
-input,select{background:#25262c;color:white;padding:12px;border:1px solid #444;border-radius:7px;width:100%;margin:8px 0}
-.admin button{margin-top:10px}
-footer{text-align:center;padding:35px;color:#777}
-.cart{color:#fff}
-@media(max-width:650px){header{flex-direction:column;gap:15px}nav a{margin:5px;font-size:12px}.hero h1{font-size:32px}.hero{padding:40px 22px}}
+button{cursor:pointer;border:0;border-radius:7px;padding:12px 16px;font-weight:bold}
+.primary{background:#287cf0;color:white}
+.primary:hover{background:#1764d0}
+.secondary{background:#292b32;color:white}
+.danger{background:#842e37;color:white}
+.hero{width:88%;max-width:1250px;margin:35px auto;background:linear-gradient(110deg,#202735,#15171d);padding:75px 45px;border-radius:15px}
+.hero h1{font-size:clamp(32px,5vw,55px);margin-bottom:15px}
+.hero p{color:#aaa;margin-bottom:25px;line-height:1.6}
+main{width:88%;max-width:1250px;margin:40px auto}
+h2{font-size:25px;margin-bottom:20px}
+.categories{display:flex;gap:10px;flex-wrap:wrap;margin-bottom:35px}
+.categories button{background:#202127;color:#ddd;border:1px solid #333}
+.categories button.active,.categories button:hover{background:#287cf0;color:white}
+.products{display:grid;grid-template-columns:repeat(auto-fill,minmax(220px,1fr));gap:20px}
+.card{background:#191a1f;border:1px solid #292a30;border-radius:12px;padding:14px;transition:.2s}
+.card:hover{border-color:#428cf0;transform:translateY(-3px)}
+.card img{width:100%;height:180px;object-fit:contain;background:#24252b;border-radius:8px}
+.card h3{font-size:17px;margin:14px 0 8px}
+.price{color:#65a5ff;font-size:17px;font-weight:bold;margin-bottom:13px}
+.card button{width:100%}
+.card .admin-actions{display:flex;gap:7px;margin-top:8px}
+.card .admin-actions button{font-size:12px;padding:9px}
+.panel{background:#191a1f;border:1px solid #292a30;padding:23px;border-radius:12px;margin-top:35px}
+input,select,textarea{width:100%;padding:13px;margin:7px 0 13px;background:#25262c;color:white;border:1px solid #41434b;border-radius:7px;font-size:15px}
+label{color:#bbb;font-size:13px}
+.cart-row{display:flex;justify-content:space-between;align-items:center;gap:10px;padding:12px 0;border-bottom:1px solid #333}
+.cart-row button{padding:7px 10px}
+.total{font-size:21px;color:#65a5ff;margin:20px 0}
+.admin-grid{display:grid;grid-template-columns:1fr 1fr;gap:15px}
+#adminArea{display:none}
+.notice{color:#999;font-size:13px;line-height:1.6;margin-top:12px}
+footer{text-align:center;padding:40px;color:#777}
+.menu-btn{display:none}
+@media(max-width:700px){
+ header{padding:0 5%;height:auto;min-height:68px;flex-wrap:wrap}
+ nav{width:100%;justify-content:space-between;gap:8px;padding:12px 0;overflow-x:auto}
+ nav a{font-size:12px;white-space:nowrap}
+ .hero{width:92%;padding:42px 23px}
+ main{width:92%;margin:28px auto}
+ .products{grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+ .card{padding:9px}
+ .card img{height:125px}
+ .card h3{font-size:14px}
+ .price{font-size:14px}
+ .card button{padding:10px 5px;font-size:12px}
+ .admin-grid{grid-template-columns:1fr}
+ .panel{padding:15px}
+}
+@media(max-width:370px){.products{grid-template-columns:1fr}}
 </style>
 </head>
 <body>
 
 <header>
-<div class="logo">GAMEX</div>
-<nav>
-<a href="#">Bosh sahifa</a>
-<a href="#products">Mahsulotlar</a>
-<a href="#admin">Admin</a>
-<a href="#cart">🛒 <span id="count">0</span></a>
-</nav>
+ <div class="logo">GAMEX</div>
+ <nav>
+  <a href="#">Bosh sahifa</a>
+  <a href="#products">Mahsulotlar</a>
+  <a href="#cart">Savatcha 🛒 <span id="count">0</span></a>
+  <a href="#admin">Admin</a>
+ </nav>
 </header>
 
 <section class="hero">
-<h1>LEVEL UP YOUR GAME.</h1>
-<p>Gaming jihozlari va PlayStation mahsulotlari — barchasi bir joyda.</p>
-<a href="#products"><button class="btn">Xarid qilish →</button></a>
+ <h1>LEVEL UP YOUR GAME.</h1>
+ <p>Gaming jihozlari, PlayStation va sevimli o‘yinlaringiz — barchasi bir joyda.</p>
+ <a href="#products"><button class="primary">Xarid qilish →</button></a>
 </section>
 
 <main>
-<h2>Kategoriyalar</h2>
-<div class="categories">
-<button onclick="filter('Barchasi')">Barchasi</button>
-<button onclick="filter('Klaviatura')">Klaviatura</button>
-<button onclick="filter('Sichqoncha')">Sichqoncha</button>
-<button onclick="filter('Quloqchin')">Quloqchin</button>
-<button onclick="filter('Monitor')">Monitor</button>
-<button onclick="filter('PlayStation')">PlayStation</button>
-<button onclick="filter('PS o‘yinlari')">PS o‘yinlari</button>
-</div>
+ <h2>Kategoriyalar</h2>
+ <div class="categories" id="categories">
+  <button class="active" onclick="filterProducts('Barchasi',this)">Barchasi</button>
+  <button onclick="filterProducts('Klaviatura',this)">Klaviatura</button>
+  <button onclick="filterProducts('Sichqoncha',this)">Sichqoncha</button>
+  <button onclick="filterProducts('Quloqchin',this)">Quloqchin</button>
+  <button onclick="filterProducts('Monitor',this)">Monitor</button>
+  <button onclick="filterProducts('PlayStation',this)">PlayStation</button>
+  <button onclick="filterProducts('PS o‘yinlari',this)">PS o‘yinlari</button>
+ </div>
 
-<h2 id="products">Mashhur mahsulotlar</h2>
-<div class="products" id="list"></div>
+ <h2 id="products">Mahsulotlar</h2>
+ <div class="products" id="productList"></div>
 
-<section id="cart" class="admin">
-<h2>🛒 Savatcha</h2>
-<div id="cartItems">Savatcha hozircha bo‘sh.</div>
-<h3 id="total">Jami: 0 so‘m</h3>
-</section>
+ <section class="panel" id="cart">
+  <h2>🛒 Savatcha</h2>
+  <div id="cartItems">Savatcha hozircha bo‘sh.</div>
+  <div class="total" id="total">Jami: 0 so‘m</div>
+  <button class="primary" onclick="makeOrder()">Buyurtma tayyorlash</button>
+  <p class="notice">Buyurtma matni tayyorlanadi va nusxalanadi. Hozircha avtomatik to‘lov yoki serverga yuborish yo‘q.</p>
+ </section>
 
-<section class="admin" id="admin">
-<h2>Admin — Mahsulot qo‘shish</h2>
-<input id="name" placeholder="Mahsulot nomi">
-<input id="price" type="number" placeholder="Narxi (so‘m)">
-<select id="category">
-<option>Klaviatura</option>
-<option>Sichqoncha</option>
-<option>Quloqchin</option>
-<option>Monitor</option>
-<option>PlayStation</option>
-<option>PS o‘yinlari</option>
-</select>
-<input id="photo" type="file" accept="image/*">
-<button class="btn" onclick="addProduct()">Mahsulot qo‘shish</button>
-<p id="message"></p>
-</section>
+ <section class="panel" id="admin">
+  <h2>Admin panel</h2>
+  <button class="primary" onclick="toggleAdmin()">Admin panelni ochish / yopish</button>
+  <div id="adminArea">
+   <h3 style="margin:22px 0 12px">Mahsulot qo‘shish yoki tahrirlash</h3>
+   <input id="pname" placeholder="Mahsulot nomi">
+   <div class="admin-grid">
+    <div>
+     <label>Narxi (so‘m)</label>
+     <input id="pprice" type="number" min="1" placeholder="Masalan: 450000">
+    </div>
+    <div>
+     <label>Kategoriya</label>
+     <select id="pcategory">
+      <option>Klaviatura</option>
+      <option>Sichqoncha</option>
+      <option>Quloqchin</option>
+      <option>Monitor</option>
+      <option>PlayStation</option>
+      <option>PS o‘yinlari</option>
+     </select>
+    </div>
+   </div>
+   <label>Mahsulot rasmi (kompyuterdan)</label>
+   <input id="pimage" type="file" accept="image/*">
+   <label>Yoki rasm havolasi</label>
+   <input id="purl" placeholder="https://...">
+   <button class="primary" onclick="saveProduct()">Saqlash</button>
+   <button class="secondary" onclick="cancelEdit()">Bekor qilish</button>
+   <p class="notice" id="adminMessage"></p>
+   <h3 style="margin:28px 0 12px">Mahsulotlarni boshqarish</h3>
+   <div id="manageList"></div>
+  </div>
+  <p class="notice">Eslatma: bu demo admin paneli. Haqiqiy xavfsiz admin uchun server va login tizimi kerak.</p>
+ </section>
 </main>
 
 <footer>© 2026 GAMEX. Barcha huquqlar himoyalangan.</footer>
 
 <script>
-let products=[
-{name:"Gaming Keyboard RGB",price:450000,category:"Klaviatura",image:"https://images.unsplash.com/photo-1587829741301-dc798b83add3?w=500"},
-{name:"Gaming Mouse",price:220000,category:"Sichqoncha",image:"https://images.unsplash.com/photo-1527814050087-3793815479db?w=500"},
-{name:"Gaming Headset",price:350000,category:"Quloqchin",image:"https://images.unsplash.com/photo-1599669454699-248893623440?w=500"},
-{name:"Gaming Monitor",price:2200000,category:"Monitor",image:"https://images.unsplash.com/photo-1527443224154-c4a3942d3acf?w=500"},
-{name:"PlayStation 5",price:6500000,category:"PlayStation",image:"https://images.unsplash.com/photo-1606813907291-d86efa9b94db?w=500"},
-{name:"PS Game",price:550000,category:"PS o‘yinlari",image:"https://images.unsplash.com/photo-1607853202273-797f1c22a38e?w=500"}
+const starterProducts=[
+ {id:1,name:"Gaming Keyboard RGB",price:450000,category:"Klaviatura",image:"https://images.unsplash.com/photo-1587829741301-dc798b83add3?w=600"},
+ {id:2,name:"Gaming Mouse",price:220000,category:"Sichqoncha",image:"https://images.unsplash.com/photo-1527814050087-3793815479db?w=600"},
+ {id:3,name:"Gaming Headset",price:350000,category:"Quloqchin",image:"https://images.unsplash.com/photo-1599669454699-248893623440?w=600"},
+ {id:4,name:"Gaming Monitor",price:2200000,category:"Monitor",image:"https://images.unsplash.com/photo-1527443224154-c4a3942d3acf?w=600"},
+ {id:5,name:"PlayStation Console",price:6500000,category:"PlayStation",image:"https://images.unsplash.com/photo-1606813907291-d86efa9b94db?w=600"},
+ {id:6,name:"PS Game",price:550000,category:"PS o‘yinlari",image:"https://images.unsplash.com/photo-1607853202273-797f1c22a38e?w=600"}
 ];
-let cart=[];
-let current="Barchasi";
+
+function load(key,fallback){
+ try{return JSON.parse(localStorage.getItem(key))??fallback}
+ catch(e){return fallback}
+}
+let products=load("gamex_products",starterProducts);
+let cart=load("gamex_cart",[]);
+let activeCategory="Barchasi";
+let editId=null;
+
+function persist(){
+ try{
+  localStorage.setItem("gamex_products",JSON.stringify(products));
+  localStorage.setItem("gamex_cart",JSON.stringify(cart));
+ }catch(e){
+  alert("Brauzer xotirasi to‘ldi. Kichikroq rasm tanlang.");
+ }
+}
+function safe(s){
+ return String(s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+}
+function money(n){return Number(n).toLocaleString("uz-UZ")+" so‘m"}
 
 function render(){
-let list=document.getElementById("list");
-list.innerHTML="";
-products.forEach((p,i)=>{
-if(current!=="Barchasi"&&p.category!==current)return;
-list.innerHTML+=`
-<div class="card">
-<img src="${p.image}" alt="${p.name}">
-<h3>${p.name}</h3>
-<div class="price">${p.price.toLocaleString("uz-UZ")} so‘m</div>
-<button class="btn" onclick="addCart(${i})">Savatchaga qo‘shish</button>
-</div>`;
-});
+ const list=document.getElementById("productList");
+ list.innerHTML="";
+ const shown=products.filter(p=>activeCategory==="Barchasi"||p.category===activeCategory);
+ if(!shown.length){list.innerHTML="<p>Bu kategoriyada mahsulot yo‘q.</p>";return}
+ shown.forEach(p=>{
+  const card=document.createElement("article");
+  card.className="card";
+  card.innerHTML=`
+   <img src="${safe(p.image)}" alt="${safe(p.name)}" onerror="this.src='https://placehold.co/500x350/24252b/ffffff?text=GAMEX'">
+   <h3>${safe(p.name)}</h3>
+   <div class="price">${money(p.price)}</div>
+   <button class="primary" onclick="addCart(${p.id})">Savatchaga qo‘shish</button>`;
+  list.appendChild(card);
+ });
+ renderManage();
 }
-function filter(c){current=c;render()}
-function addCart(i){
-cart.push(products[i]);
-document.getElementById("count").textContent=cart.length;
-showCart();
+function filterProducts(category,button){
+ activeCategory=category;
+ document.querySelectorAll(".categories button").forEach(b=>b.classList.remove("active"));
+ button.classList.add("active");
+ render();
 }
-function showCart(){
-let el=document.getElementById("cartItems");
-el.innerHTML="";
-let sum=0;
-cart.forEach((p,i)=>{
-sum+=p.price;
-el.innerHTML+=`<p>${p.name} — ${p.price.toLocaleString("uz-UZ")} so‘m <button onclick="removeCart(${i})">✕</button></p>`;
-});
-if(cart.length===0)el.textContent="Savatcha hozircha bo‘sh.";
-document.getElementById("total").textContent="Jami: "+sum.toLocaleString("uz-UZ")+" so‘m";
+function addCart(id){
+ const p=products.find(x=>x.id===id);
+ if(!p)return;
+ cart.push({...p});
+ persist();
+ renderCart();
 }
 function removeCart(i){
-cart.splice(i,1);
-document.getElementById("count").textContent=cart.length;
-showCart();
+ cart.splice(i,1);
+ persist();
+ renderCart();
 }
-function addProduct(){
-let name=document.getElementById("name").value;
-let price=Number(document.getElementById("price").value);
-let category=document.getElementById("category").value;
-let file=document.getElementById("photo").files[0];
-if(!name||!price||!file){alert("Barcha maydonlarni to‘ldiring!");return}
-let reader=new FileReader();
-reader.onload=function(e){
-products.push({name,price,category,image:e.target.result});
-render();
-document.getElementById("message").textContent="Mahsulot qo‘shildi!";
-};
-reader.readAsDataURL(file);
+function renderCart(){
+ document.getElementById("count").textContent=cart.length;
+ const box=document.getElementById("cartItems");
+ if(!cart.length){box.textContent="Savatcha hozircha bo‘sh."}
+ else{
+  box.innerHTML=cart.map((p,i)=>`
+   <div class="cart-row">
+    <span>${safe(p.name)} — ${money(p.price)}</span>
+    <button class="danger" onclick="removeCart(${i})">✕</button>
+   </div>`).join("");
+ }
+ const total=cart.reduce((s,p)=>s+Number(p.price),0);
+ document.getElementById("total").textContent="Jami: "+money(total);
+}
+function makeOrder(){
+ if(!cart.length){alert("Avval savatchaga mahsulot qo‘shing.");return}
+ const total=cart.reduce((s,p)=>s+Number(p.price),0);
+ const message="GAMEX BUYURTMASI\n"+cart.map(p=>p.name+" — "+money(p.price)).join("\n")+"\nJami: "+money(total);
+ if(navigator.clipboard&&navigator.clipboard.writeText){
+  navigator.clipboard.writeText(message)
+   .then(()=>alert("Buyurtma matni nusxalandi! Uni do‘kon bilan bog‘lanish uchun yuborishingiz mumkin."))
+   .catch(()=>window.prompt("Buyurtma matnini nusxalang:",message));
+ }else{
+  window.prompt("Buyurtma matnini nusxalang:",message);
+ }
+}
+function toggleAdmin(){
+ const area=document.getElementById("adminArea");
+ area.style.display=area.style.display==="block"?"none":"block";
+ renderManage();
+}
+function renderManage(){
+ const box=document.getElementById("manageList");
+ if(!box)return;
+ box.innerHTML=products.map(p=>`
+  <div class="cart-row">
+   <span>${safe(p.name)} — ${money(p.price)}</span>
+   <span>
+    <button class="secondary" onclick="editProduct(${p.id})">Tahrir</button>
+    <button class="danger" onclick="deleteProduct(${p.id})">O‘chirish</button>
+   </span>
+  </div>`).join("");
+}
+function editProduct(id){
+ const p=products.find(x=>x.id===id);
+ if(!p)return;
+ editId=id;
+ document.getElementById("pname").value=p.name;
+ document.getElementById("pprice").value=p.price;
+ document.getElementById("pcategory").value=p.category;
+ document.getElementById("purl").value=p.image;
+ document.getElementById("adminMessage").textContent="Mahsulot tahrirlash uchun tanlandi.";
+ document.getElementById("admin").scrollIntoView({behavior:"smooth"});
+}
+function cancelEdit(){
+ editId=null;
+ ["pname","pprice","purl","pimage"].forEach(id=>document.getElementById(id).value="");
+ document.getElementById("adminMessage").textContent="";
+}
+function deleteProduct(id){
+ if(!confirm("Mahsulotni o‘chirmoqchimisiz?"))return;
+ products=products.filter(p=>p.id!==id);
+ persist();render();
+}
+function saveProduct(){
+ const name=document.getElementById("pname").value.trim();
+ const price=Number(document.getElementById("pprice").value);
+ const category=document.getElementById("pcategory").value;
+ const file=document.getElementById("pimage").files[0];
+ const url=document.getElementById("purl").value.trim();
+ if(!name||!price||price<1){alert("Mahsulot nomi va to‘g‘ri narx kiriting.");return}
+ function finish(image){
+  if(!image){alert("Mahsulot rasmi tanlang yoki rasm havolasini kiriting.");return}
+  if(editId){
+   const p=products.find(x=>x.id===editId);
+   if(p)Object.assign(p,{name,price,category,image});
+  }else{
+   products.push({id:Date.now(),name,price,category,image});
+  }
+  persist();cancelEdit();render();
+  document.getElementById("adminMessage").textContent="Mahsulot saqlandi!";
+ }
+ if(file){
+  if(file.size>3*1024*1024){alert("Rasm 3 MB dan kichik bo‘lsin.");return}
+  const reader=new FileReader();
+  reader.onload=e=>{
+   const img=new Image();
+   img.onload=()=>{
+    const canvas=document.createElement("canvas");
+    const scale=Math.min(1,800/Math.max(img.width,img.height));
+    canvas.width=img.width*scale;canvas.height=img.height*scale;
+    canvas.getContext("2d").drawImage(img,0,0,canvas.width,canvas.height);
+    finish(canvas.toDataURL("image/jpeg",0.75));
+   };
+   img.onerror=()=>alert("Rasmni ochib bo‘lmadi.");
+   img.src=e.target.result;
+  };
+  reader.readAsDataURL(file);
+ }else{
+  const old=editId?products.find(p=>p.id===editId):null;
+  finish(url||old?.image||"");
+ }
 }
 render();
+renderCart();
 </script>
 </body>
 </html>
